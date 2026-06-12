@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jarvis Control Center</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="jarvis-shell">
+    <div class="glass-panel">
+      <header class="header-panel">
+        <div>
+          <p class="eyebrow">Personal Jarvis</p>
+          <h1>Control Center</h1>
+          <p class="subtitle">Your assistant is listening and ready to take voice or remote commands.</p>
+        </div>
+        <div class="status-pill" id="statusPill">Initializing...</div>
+      </header>
+
+      <section class="hero-panel">
+        <div class="hero-visuals" aria-hidden="true">
+          <div class="orb"></div>
+          <div class="pulse-layer"></div>
+          <div class="wave-grid">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <div class="hero-copy">
+          <p class="lead">Talk to Jarvis or type a command. The assistant will answer back like a real AI companion.</p>
+          <form id="commandForm" class="command-form">
+            <input id="commandInput" placeholder="Try: open chrome" autocomplete="off" />
+            <button type="submit">Send Command</button>
+          </form>
+          <div class="response-panel" id="responsePanel">Awaiting your command...</div>
+        </div>
+      </section>
+
+      <section class="command-card-panel">
+        <div class="panel-heading">
+          <h2>Ready commands</h2>
+          <span>Tap a shortcut or ask Jarvis directly.</span>
+        </div>
+        <div class="command-grid" id="commandGrid"></div>
+      </section>
+
+      <section class="activity-panel">
+        <div class="panel-heading">
+          <h2>Jarvis activity</h2>
+          <span>Command history and response log.</span>
+        </div>
+        <div class="activity-log" id="activityLog"></div>
+      </section>
+    </div>
+
+    <footer class="footer-shell">
+      <p>Use from your phone by opening the page over the same Wi-Fi network.</p>
+    </footer>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

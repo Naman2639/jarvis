@@ -1,0 +1,308 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #02030a;
+  color: #e8f1ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, rgba(85, 125, 255, 0.2), transparent 30%),
+    radial-gradient(circle at bottom right, rgba(17, 255, 189, 0.12), transparent 24%),
+    linear-gradient(180deg, #05070f 0%, #01030a 100%);
+}
+
+.jarvis-shell {
+  min-height: 100vh;
+  padding: 2rem 1rem 3rem;
+  display: grid;
+  justify-items: center;
+}
+
+.glass-panel {
+  width: min(1160px, 100%);
+  padding: 2rem;
+  border-radius: 32px;
+  background: rgba(8, 14, 25, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 30px 120px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(28px);
+}
+
+.header-panel {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.35rem;
+  color: #7a8bb6;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 3vw, 3.25rem);
+  line-height: 1.05;
+}
+
+.subtitle {
+  margin: 0.75rem 0 0;
+  color: #9fb1d8;
+  max-width: 42rem;
+}
+
+.status-pill {
+  padding: 0.9rem 1.2rem;
+  border-radius: 999px;
+  background: rgba(3, 193, 255, 0.12);
+  color: #6cf3ff;
+  border: 1px solid rgba(108, 243, 255, 0.22);
+  font-weight: 600;
+}
+
+.hero-panel {
+  position: relative;
+  overflow: hidden;
+  padding: 2rem 0 1rem;
+  margin-bottom: 2rem;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2rem;
+}
+
+.hero-visuals {
+  position: relative;
+  min-height: 320px;
+  border-radius: 28px;
+  background: radial-gradient(circle at 30% 30%, rgba(63, 193, 255, 0.12), transparent 28%),
+    radial-gradient(circle at 70% 30%, rgba(105, 115, 255, 0.1), transparent 20%),
+    linear-gradient(180deg, rgba(15, 23, 48, 0.95), rgba(7, 14, 25, 0.95));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+.orb {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 180px;
+  height: 180px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(71, 214, 255, 0.95), rgba(38, 90, 255, 0.2));
+  box-shadow: 0 0 70px rgba(38, 120, 255, 0.5), inset 0 0 30px rgba(120, 245, 255, 0.65);
+  animation: orbPulse 3.6s ease-in-out infinite;
+}
+
+.pulse-layer {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 320px;
+  height: 320px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid rgba(40, 190, 255, 0.18);
+  box-shadow: 0 0 100px rgba(38, 120, 255, 0.14);
+  animation: ringPulse 4.4s ease-in-out infinite;
+}
+
+.wave-grid {
+  position: absolute;
+  inset: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+  align-items: center;
+  justify-items: center;
+}
+
+.wave-grid span {
+  width: 3px;
+  height: 80%;
+  border-radius: 999px;
+  background: rgba(108, 243, 255, 0.18);
+  animation: waveMove 1.8s ease-in-out infinite;
+}
+
+.wave-grid span:nth-child(2) {
+  animation-delay: 0.25s;
+}
+
+.wave-grid span:nth-child(3) {
+  animation-delay: 0.5s;
+}
+
+.wave-grid span:nth-child(4) {
+  animation-delay: 0.75s;
+}
+
+.wave-grid span:nth-child(5) {
+  animation-delay: 1s;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes orbPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.08); }
+}
+
+@keyframes ringPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(0.94); opacity: 0.8; }
+  50% { transform: translate(-50%, -50%) scale(1.08); opacity: 0.25; }
+}
+
+@keyframes waveMove {
+  0%, 100% { transform: scaleY(0.72); opacity: 0.4; }
+  50% { transform: scaleY(1.16); opacity: 0.95; }
+}
+
+.lead {
+  margin: 0 0 1.25rem;
+  font-size: 1.1rem;
+  line-height: 1.75;
+  color: #c8d5ff;
+}
+
+.command-form {
+  display: grid;
+  gap: 0.85rem;
+  max-width: 44rem;
+}
+
+.command-form input {
+  padding: 1.15rem 1.25rem;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: #f7fbff;
+  font-size: 1rem;
+  outline: none;
+}
+
+.command-form button {
+  border: none;
+  border-radius: 18px;
+  padding: 1rem 1.25rem;
+  background: linear-gradient(135deg, #4a8cff, #11ffc1);
+  color: #020a1c;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.command-form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 30px rgba(17, 255, 189, 0.22);
+}
+
+.response-panel {
+  margin-top: 1rem;
+  padding: 1.2rem 1.25rem;
+  border-radius: 20px;
+  background: rgba(17, 24, 42, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: #d7e1ff;
+  min-height: 4rem;
+  line-height: 1.6;
+}
+
+.commands-panel,
+.activity-panel {
+  margin-top: 2rem;
+}
+
+.panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.panel-heading h2 {
+  margin: 0;
+}
+
+.panel-heading span {
+  color: #8fa4cc;
+}
+
+.command-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.command-chip {
+  padding: 1rem 1.2rem;
+  border-radius: 18px;
+  border: 1px solid rgba(108, 243, 255, 0.18);
+  background: rgba(255, 255, 255, 0.04);
+  color: #e9f0ff;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.command-chip:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.activity-log {
+  min-height: 10rem;
+  padding: 1rem;
+  border-radius: 22px;
+  background: rgba(2, 10, 23, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: grid;
+  gap: 0.75rem;
+}
+
+.activity-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.95rem 1rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.activity-row span {
+  color: #9fb1d8;
+}
+
+.footer-shell {
+  margin-top: 1.75rem;
+  text-align: center;
+  color: #7f97bf;
+}
+
+@media (max-width: 640px) {
+  .glass-panel {
+    padding: 1.5rem;
+  }
+
+  .header-panel,
+  .panel-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
